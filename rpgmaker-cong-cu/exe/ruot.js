@@ -1,0 +1,5 @@
+const fs=require('fs');(async()=>{const R=await import('resedit');const {default:ico}=await import('png-to-ico');const b=await ico('app/icon.png');fs.writeFileSync('icon.ico',b);
+const exe=R.NtExecutable.from(fs.readFileSync('win/electron.exe')),res=R.NtExecutableResource.from(exe),g=R.Resource.IconGroupEntry.fromEntries(res.entries);console.log('nhóm icon',g.map(x=>[x.id,x.lang]));
+R.Resource.IconGroupEntry.replaceIconsForResource(res.entries,g[0].id,g[0].lang,R.Data.IconFile.from(b).icons.map(i=>i.data));
+const v=R.Resource.VersionInfo.fromEntries(res.entries)[0],l=v.getAllLanguagesForStringValues()[0];v.setStringValues(l,{FileDescription:'Astra và phi hành gia',ProductName:'Astra và phi hành gia',InternalName:'astra',OriginalFilename:'Astra va phi hanh gia.exe',CompanyName:'',LegalCopyright:''});v.setFileVersion(1,0,0,0,l);v.setProductVersion(1,0,0,0,l);v.outputToResourceEntries(res.entries);res.outputResource(exe);
+fs.writeFileSync('Astra.exe',Buffer.from(exe.generate()))})().catch(e=>{console.log('HỎNG',e);process.exit(1)})

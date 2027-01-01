@@ -458,4 +458,6 @@
     };
     // chạm vào chỗ xa vẫn tìm được đường đi vòng
     Game_Character.prototype.searchLimit = function() { return 48; };
+    // hình luôn phóng vừa cửa sổ
+    Graphics._defaultStretchMode = function() { return true; };
 })();
