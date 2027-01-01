@@ -1,4 +1,8 @@
 [
 null,
-{"id":1,"battlerName":"","characterIndex":0,"characterName":"$Astra","classId":1,"equips":[0,0,0,0,0],"faceIndex":0,"faceName":"Astra","traits":[],"initialLevel":1,"maxLevel":99,"name":"Astra","nickname":"","note":"","profile":""}
+{"id":1,"battlerName":"","characterIndex":0,"characterName":"$Astra","classId":1,"equips":[0,0,0,0,0],"faceIndex":0,"faceName":"Astra","traits":[],"initialLevel":1,"maxLevel":99,"name":"Astra","nickname":"","note":"","profile":""},
+{"id":2,"battlerName":"","characterIndex":0,"characterName":"$Harris","classId":1,"equips":[0,0,0,0,0],"faceIndex":0,"faceName":"Harris","traits":[],"initialLevel":1,"maxLevel":99,"name":"Harris","nickname":"","note":"","profile":""},
+{"id":3,"battlerName":"","characterIndex":0,"characterName":"$Takeru","classId":1,"equips":[0,0,0,0,0],"faceIndex":0,"faceName":"Takeru","traits":[],"initialLevel":1,"maxLevel":99,"name":"Takeru","nickname":"","note":"","profile":""},
+{"id":4,"battlerName":"","characterIndex":0,"characterName":"$Jarvis","classId":1,"equips":[0,0,0,0,0],"faceIndex":0,"faceName":"Jarvis","traits":[],"initialLevel":1,"maxLevel":99,"name":"Jarvis","nickname":"","note":"","profile":""},
+{"id":5,"battlerName":"","characterIndex":0,"characterName":"$Molly","classId":1,"equips":[0,0,0,0,0],"faceIndex":0,"faceName":"Molly","traits":[],"initialLevel":1,"maxLevel":99,"name":"Molly","nickname":"","note":"","profile":""}
 ]

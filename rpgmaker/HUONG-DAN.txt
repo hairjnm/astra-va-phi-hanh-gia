@@ -1,4 +1,4 @@
-﻿ASTRA VÀ PHI HÀNH GIA - BẢN RPG MAKER MV (CHAPTER 1)
+﻿ASTRA VÀ PHI HÀNH GIA - BẢN RPG MAKER MV (CHAPTER 1, 2, 3)
 
 MỞ DỰ ÁN
 1. Giải nén cả thư mục Astra-RPGMaker ra máy (đừng mở thẳng trong file zip).
@@ -7,6 +7,7 @@ MỞ DỰ ÁN
 
 CÁCH CHƠI
 Phím mũi tên để đi, giữ Shift để chạy, Enter hoặc Z để xem / nói chuyện, Esc để mở menu lưu game. Dùng chuột cũng được.
+Chọn "Chơi từ đầu" thì được chọn bắt đầu từ Chapter 1, 2 hay 3.
 
 SỬA LỜI THOẠI
 Bấm đúp vào bản đồ ở góc dưới bên trái, chuyển sang chế độ sự kiện (phím F6), rồi bấm đúp vào ô của nhân vật hay đồ vật.
@@ -15,8 +16,13 @@ Trong khung Contents, bấm đúp vào dòng "Text" để sửa câu.
 Sửa lựa chọn: bấm đúp vào dòng "Show Choices". Câu có dấu ~ ở đầu là câu Astra không nói ra được.
 
 CÁC BẢN ĐỒ
-1 Mở đầu, 2 Phòng Astra (sáng), 3 Hành lang, 4 Lớp học, 5 Phòng Astra (đêm), 6 Biển trong mơ.
-Đoạn nhắn tin cuối chương nằm ở Database (F9) > Common Events > "Nhắn tin lúc 2 giờ 14".
+Chapter 1: bản đồ 1 đến 6. Chapter 2: bản đồ 7 đến 14. Chapter 3: bản đồ 15 đến 23.
+Đoạn nhắn tin cuối Chapter 1 nằm ở Database (F9) > Common Events > "Nhắn tin lúc 2 giờ 14".
+
+ĐOẠN KHÔNG SỬA ĐƯỢC BẰNG CÁCH TRÊN
+Những chỗ sự kiện ghi "Mini ..." do plugin AstraMini chạy: nhắn tin ở Chapter 2, nhóm chat Harris rủ đi xem diễn, cầm đồ lên xem,
+mặc đồ phi hành gia, đoạn bay và hố đen, các việc giúp bạn ở hậu trường, buổi diễn, giấc mơ đồ chơi, ngăn kéo.
+Muốn đổi lời hay hình trong các đoạn này thì sửa ở bản web rồi dựng lại plugin. Danh sách lệnh xem ở Plugin Manager (F10) > AstraMini > Help.
 
 Ô TRÊN BẢN ĐỒ TRÔNG NHƯ TRỐNG
 Phòng được vẽ thành một ảnh nền (img/parallaxes). Ô trong suốt chỉ quy định chỗ nào đi được, chỗ nào không.

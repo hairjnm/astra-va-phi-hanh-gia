@@ -6,15 +6,15 @@
  *
  * @param Ten chan dung
  * @desc Tên hiện trên khung thoại theo file chân dung. Dạng File=Tên, cách nhau bằng dấu phẩy.
- * @default Astra=Astra,Harris=Harris,Takeru=Takeru,Jarvis=Jarvis,Molly=Molly,PhiHanhGia=Phi hành gia
+ * @default Astra=Astra,Harris=Harris,Takeru=Takeru,Jarvis=Jarvis,Molly=Molly,PhiHanhGia=Phi hành gia,Ba=Ba,Astra_Be=Astra
  *
  * @param Giong noi
  * @desc Độ cao tiếng "bíp" khi nói, 100 là bình thường. Dạng File=Số.
- * @default Astra=112,Harris=63,Takeru=84,Jarvis=42,Molly=100,PhiHanhGia=21
+ * @default Astra=112,Harris=63,Takeru=84,Jarvis=42,Molly=100,PhiHanhGia=21,Ba=32,Astra_Be=150
  *
  * @param Hinh rung
  * @desc Những hình (pictures) có thêm bản _2 và _3 để nét chì rung nhẹ.
- * @default NganKeo,SanNha
+ * @default NganKeo,MocKhoa,HoDen,PhacThao,CoTich_1,CoTich_2,CoTich_3,CoTich_4,Tranh_guong,Tranh_bien,Tranh_nem,Tranh_mu,Tranh_san,Tranh_dien,Tranh_cua,Tranh_duong_harris,Tranh_duong_takeru,Tranh_duong_molly,Tranh_duong_jarvis
  *
  * @param Cau noi doi
  * @desc Tám câu Astra nói khi bị nhìn, cách nhau bằng dấu |
@@ -139,7 +139,7 @@
     Window_Nho.prototype.updateFace = function() {
         if (!this._face || !this._anh) return;
         var i = this._faceIndex;
-        if (i === 0 && this._face !== 'PhiHanhGia' && Graphics.frameCount % 260 < 8) i = 7;   // chớp mắt
+        if (i === 0 && this._face !== 'PhiHanhGia' && this._face !== 'Ba' && Graphics.frameCount % 260 < 8) i = 7;   // chớp mắt
         this._anh.bitmap = this._tam[nhip()];
         this._anh.setFrame(i % 4 * 144, Math.floor(i / 4) * 144, 144, 144);
     };
@@ -456,4 +456,6 @@
         }
         return _wait.call(this);
     };
+    // chạm vào chỗ xa vẫn tìm được đường đi vòng
+    Game_Character.prototype.searchLimit = function() { return 48; };
 })();
