@@ -358,8 +358,9 @@ function findPath(goal,o=hero){const clear=(x,y)=>free(x,y)&&(o==hero||hero.hide
  while(q.length){const[x,y]=q.shift();if(goal(x,y)){const r=[];let c=k(x,y);while(from[c]){r.unshift(from[c][1]);c=from[c][0]}return r}
   for(const d in D){const nx=x+D[d][0],ny=y+D[d][1];if(!(k(nx,ny)in from)&&clear(nx,ny)){from[k(nx,ny)]=[k(x,y),d];q.push([nx,ny])}}}
  return null}
-function reach(o){for(const d in D){const x=hero.x+D[d][0],y=hero.y+D[d][1];if(inside(o,x,y))return d}return null}
-function interact(){if(busy)return;const[x,y]=D[hero.dir],o=at(hero.x+x,hero.y+y);if(o&&o.act)use(o)}
+function near(o,a,b){for(const d in D)if(inside(o,a+D[d][0],b+D[d][1]))return d;return o.top&&b==5&&a>=o.x&&a<o.x+o.w?'up':null} // o.top: đồ treo sau bàn, với qua bàn từ hàng 5
+const reach=o=>near(o,hero.x,hero.y);
+function interact(){if(busy)return;const[x,y]=D[hero.dir],o=at(hero.x+x,hero.y+y);if(o&&o.desktop){const L=[...things.filter(t=>t.top&&hero.y==5&&hero.x>=t.x&&hero.x<t.x+t.w),o];for(const t of things)if(t.top&&!L.includes(t))L.push(t);run(async()=>{const i=await ask(null,'','Xem gì đây?',L.map(t=>t.top||t.desktop));await L[i].act()})}else if(o&&o.act)use(o)}
 function use(o){if(o.who&&o.stay)0;else if(o.who){const op={up:'down',down:'up',left:'right',right:'left'};o.was=o.dir;o.dir=op[hero.dir]}blip(76,.08);run(o.act)}
 async function run(fn){if(busy)return;const k=token;busy=true;path=want=null;await fn();if(k==token)busy=false}
 async function walk(o,dirs,sp=1){for(const d of dirs.split(' ')){o.dir=d;const[x,y]=D[d];moveTo(o,o.x+x,o.y+y,sp);if(room.sea)ripples.push({x:o.fx*T+8,y:o.fy*T+14,t:0});await sleep(190/sp)}}
@@ -566,11 +567,11 @@ const scenes={
 /* ==================== CHAPTER 1 ==================== */
 async morning(){
  marks=7;enter('bed',4,7);play('morning');goal('Chuẩn bị đi học');
- thing(7,2,1,1,()=>talk('Bảy vạch bút bạc.',['astra','down','…Bảy.']));
- thing(8,1,2,2,()=>talk('Tóc wolfcut hơi lệch. Sáu cái khuyên. Kẻ mắt từ hôm qua.',['astra','ok','Trông cũng ngầu. Nếu đừng nhìn lâu quá.']));
+ thing(7,0,1,3,()=>talk('Bảy vạch bút bạc.',['astra','down','…Bảy.']),{top:'Cuốn lịch'});
+ thing(8,0,2,3,()=>talk('Tóc wolfcut hơi lệch. Sáu cái khuyên. Kẻ mắt từ hôm qua.',['astra','ok','Trông cũng ngầu. Nếu đừng nhìn lâu quá.']),{top:'Cái gương'});
  thing(4,1,2,2,()=>talk('Trời sáng, gió nhẹ. Dưới đường có người dắt chó đi dạo.'));
- thing(0,1,3,2,()=>talk('Poster một ban nhạc mà cả trường chỉ có Astra và Harris nghe.',['astra','smile','Harris bảo tháng sau sẽ chơi được đoạn solo.'],['astra','smile','Cậu ấy nói câu đó bốn tháng rồi.']));
- thing(6,3,4,2,()=>talk('Blog vẫn mở. Một tấm ảnh bầu trời, 212 lượt thích.','Bình luận mới nhất: “ảnh đẹp, bạn là ai vậy?”'));
+ thing(0,1,4,2,()=>talk('Poster một ban nhạc mà cả trường chỉ có Astra và Harris nghe.',['astra','smile','Harris bảo tháng sau sẽ chơi được đoạn solo.'],['astra','smile','Cậu ấy nói câu đó bốn tháng rồi.']));
+ thing(6,3,4,2,()=>talk('Blog vẫn mở. Một tấm ảnh bầu trời, 212 lượt thích.','Bình luận mới nhất: “ảnh đẹp, bạn là ai vậy?”'),{desktop:'Bàn học'});
  thing(0,3,3,4,()=>talk(['astra','down','Nằm thêm năm phút là thành năm tiếng mất.']));
  thing(0,9,2,2,()=>talk('Truyện tranh, đĩa CD cũ, một quyển Molly cho mượn từ học kỳ trước.',['astra','worry','Phải trả cho Molly thôi.']));
  thing(4,10,2,1,0,{solid:0,step:async()=>{await talk(['astra','ok','Rồi.'],['astra','smile','…'],['astra','ok','Được rồi. Đi thôi.']);go('hall')}});marker={x:5,y:10};
@@ -636,11 +637,11 @@ async night(){
  marks=7;enter('night',5,9,'up');play('night');goal('Về nhà');marker=null;let n=0;const f={};
  const mark=k=>{if(!f[k]){f[k]=1;n++;if(n>=2){goal('Lại gần giường');marker={x:1.5,y:4.5}}}};
  thing(6,3,4,2,async()=>{await talk('Nhóm chat “4 người và 1 con mèo”.',['harris','smile','“ai làm toán chưa cho xin tinh thần”'],['takeru','worry','“Astra về nhà chưa? Cậu về tới thì nhắn một chữ thôi cũng được.”']);
-  await ask('astra','down','(Gõ gì đó đi.)',['“tớ về rồi”','“tớ về rồi :)))”','“thật ra hôm nay tớ không đùa”'],[2]);await talk('Đã gửi.','Hai giây sau, Takeru thả tim.');mark('phone')});
- thing(7,2,1,1,async()=>{await talk('Bảy vạch. Còn một tiếng nữa là tám.','Cây bút bạc nằm ngay đó.');mark('cal')});
+  await ask('astra','down','(Gõ gì đó đi.)',['“tớ về rồi”','“tớ về rồi :)))”','“thật ra hôm nay tớ không đùa”'],[2]);await talk('Đã gửi.','Hai giây sau, Takeru thả tim.');mark('phone')},{desktop:'Bàn học'});
+ thing(7,0,1,3,async()=>{await talk('Bảy vạch. Còn một tiếng nữa là tám.','Cây bút bạc nằm ngay đó.');mark('cal')},{top:'Cuốn lịch'});
  thing(4,1,2,2,async()=>{song=null;ghost=1;await sleep(900);await talk(['astra','worry','Cậu lại tới à.']);ghost=0;await sleep(500);play('night');mark('win')});
- thing(8,1,2,2,()=>talk(['astra','blank','…'],['astra','blank','Hôm nay làm tốt lắm.']));
- thing(0,1,3,2,()=>talk('Trên poster, ban nhạc vẫn đang gào. Không có tiếng.'));thing(0,9,2,2,()=>talk('Quyển sách của Molly vẫn ở đó.'));
+ thing(8,0,2,3,()=>talk(['astra','blank','…'],['astra','blank','Hôm nay làm tốt lắm.']),{top:'Cái gương'});
+ thing(0,1,4,2,()=>talk('Trên poster, ban nhạc vẫn đang gào. Không có tiếng.'));thing(0,9,2,2,()=>talk('Quyển sách của Molly vẫn ở đó.'));
  thing(4,10,2,1,()=>talk('Ngoài phòng khách chỉ có tiếng tủ lạnh.'));
  thing(0,3,3,4,async()=>{if(n<2)return talk(['astra','down','Chưa muốn nằm xuống.']);
   goal('');marker=null;await talk(['astra','down','Tối nay ồn quá.'],'Trong nhà không có ai.');song=null;
@@ -688,11 +689,11 @@ async chat(){
 async day2(){
  marks=0;enter('bed',4,7);play('morning');goal('Đi học');let asked=S.f.book!=null;const M=told('molly');
  const book=async()=>{const i=await ask('astra','ok','(Quyển sách mượn của Molly.)',['Bỏ vào cặp','Để lại trên kệ']);S.f.book=i==0;asked=true;await talk(i?'Quyển sách nằm lại chỗ cũ.':'Cặp nặng thêm một chút.')};
- thing(7,2,1,1,()=>talk('Lịch đã lật sang trang mới. Chưa có vạch nào.'));
- thing(8,1,2,2,()=>talk(['astra','ok','Mắt sưng. Kẻ đậm lên là được.']));
+ thing(7,0,1,3,()=>talk('Lịch đã lật sang trang mới. Chưa có vạch nào.'),{top:'Cuốn lịch'});
+ thing(8,0,2,3,()=>talk(['astra','ok','Mắt sưng. Kẻ đậm lên là được.']),{top:'Cái gương'});
  thing(4,1,2,2,()=>talk('Trên kính có ba dấu tròn nhỏ, mờ mờ. Phía bên ngoài.',['astra','worry','…']));
- thing(0,1,3,2,()=>talk('Một góc poster bong ra. Astra ấn nó lại. Nó lại bong ra.'));
- thing(6,3,4,2,()=>talk('Blog có một bình luận mới. “dạo này bạn không đăng ảnh bầu trời nữa à?”'));
+ thing(0,1,4,2,()=>talk('Một góc poster bong ra. Astra ấn nó lại. Nó lại bong ra.'));
+ thing(6,3,4,2,()=>talk('Blog có một bình luận mới. “dạo này bạn không đăng ảnh bầu trời nữa à?”'),{desktop:'Bàn học'});
  thing(0,3,3,4,()=>talk('Chăn vẫn còn ấm.'));
  thing(0,9,2,2,()=>M?book():talk('Quyển sách của Molly vẫn ở đó.'));
  thing(4,10,2,1,0,{solid:0,step:async()=>{if(M&&!asked)await book();await talk('Trên bồn rửa có một cái bát, một đôi đũa.',['astra','ok','Con đi đây.'],'Tiếng tủ lạnh.');go('hall2')}});marker={x:5,y:10};
@@ -811,7 +812,7 @@ async lesson(){
 async home2(){
  marks=0;enter('night',5,9,'up');play('night');goal('Xem lại đồ được tặng');const t=S.f.told||['harris','takeru'],seen=[];let n=0;const sp=[[3,7],[7,7]];
  const text={harris:['Cây đàn được dựng vào tường. Nó không ngủ dưới đất.'],takeru:['Chiếc móc khoá.'],molly:S.f.book===false?['Quyển sách của Molly, vẫn ở trên kệ từ hôm trước. Giờ nó là của Astra.']:['Quyển sách của Molly.'],jarvis:['Tờ giấy vẫn còn mùi chì.']};
- thing(4,1,2,2,()=>talk('Cửa sổ. Ba dấu tròn vẫn còn đó.'));const cal=thing(7,2,1,1,()=>talk('Chưa có vạch nào.'));thing(8,1,2,2,()=>talk(['astra','ok','…Chào.']));thing(0,1,3,2,()=>talk('Góc poster lại bong ra.'));thing(6,3,4,2,()=>talk('Nhóm chat có 46 tin chưa đọc. Phần lớn là Harris kể lại chuyện của Harris.'));thing(0,3,3,4,()=>talk(['astra','ok','Chưa buồn ngủ.']));thing(0,9,2,2,()=>talk('Kệ sách.'));thing(4,10,2,1,()=>talk('Ngoài phòng khách tối om.'));
+ thing(4,1,2,2,()=>talk('Cửa sổ. Ba dấu tròn vẫn còn đó.'));const cal=thing(7,0,1,3,()=>talk('Chưa có vạch nào.'),{top:'Cuốn lịch'});thing(8,0,2,3,()=>talk(['astra','ok','…Chào.']),{top:'Cái gương'});thing(0,1,4,2,()=>talk('Góc poster lại bong ra.'));thing(6,3,4,2,()=>talk('Nhóm chat có 46 tin chưa đọc. Phần lớn là Harris kể lại chuyện của Harris.'),{desktop:'Bàn học'});thing(0,3,3,4,()=>talk(['astra','ok','Chưa buồn ngủ.']));thing(0,9,2,2,()=>talk('Kệ sách.'));thing(4,10,2,1,()=>talk('Ngoài phòng khách tối om.'));
  t.slice(0,2).forEach((w,i)=>{const[x,y]=sp[i],o=thing(x,y,1,1,async()=>{
   const second=!seen.includes(w)&&seen.length==1;if(!seen.includes(w))await talk(...text[w]);const it=GIFT[w].make();
   if(second)it.after=async()=>{song=null;$('itxt').textContent='';await sleep(500);await knock()};
@@ -835,9 +836,9 @@ async papa(){
  await walk(ba,'right down down down down',.9);ba.hide=1;room.dim=1;blip(46,.2,.1,'triangle');await sleep(1700);await knock();await sleep(1900);go('dawn');
 },
 async dawn(){
- marks=0;enter('night',5,3,'up');play('night');goal('');thing(4,10,2,1,()=>talk('Ngoài phòng khách chỉ có tiếng tủ lạnh.'));thing(0,3,3,4,()=>talk(['astra','ok','Lát nữa.']));thing(6,3,4,2,()=>talk('Màn hình đã tắt.'));thing(4,1,2,2,()=>talk('Ngoài cửa sổ không có ai.'));
+ marks=0;enter('night',5,3,'up');play('night');goal('');thing(4,10,2,1,()=>talk('Ngoài phòng khách chỉ có tiếng tủ lạnh.'));thing(0,3,3,4,()=>talk(['astra','ok','Lát nữa.']));thing(8,0,2,3,()=>talk(['astra','ok','…Ừ.']),{top:'Cái gương'});thing(0,1,4,2,()=>talk('Góc poster bong hẳn ra rồi.'));thing(0,9,2,2,()=>talk('Kệ sách.'));thing(6,3,4,2,()=>talk('Màn hình đã tắt.'),{desktop:'Bàn học'});thing(4,1,2,2,()=>talk('Ngoài cửa sổ không có ai.'));
  (S.f.told||[]).slice(0,2).forEach((w,i)=>thing([3,7][i],7,1,1,()=>talk({harris:'Một sợi dây vẫn còn rung nhẹ.',takeru:'Nó vẫn còn sáng.',molly:'Quyển sách khép lại rồi.',jarvis:'Tờ giấy nằm yên.'}[w]),{pic:GIFT[w].pic}));
- thing(7,2,1,1,async()=>{marker=null;goal('');await talk('Cây bút bạc nằm dưới sàn, ngay chân bàn. Astra nhặt nó lên.');marks=1;room.art(bgc.getContext('2d'));blip(74,.9,.12,'sine');await sleep(1600);await black();finish(2)});
+ thing(7,0,1,3,async()=>{marker=null;goal('');await talk('Cây bút bạc nằm dưới sàn, ngay chân bàn. Astra nhặt nó lên.');marks=1;room.art(bgc.getContext('2d'));blip(74,.9,.12,'sine');await sleep(1600);await black();finish(2)},{top:'Cuốn lịch'});
  await light();await sleep(500);await talk('Trong túi áo có một tờ giấy bạc gói kẹo. Gấp tư, cũ, nếp gấp đã trắng ra.',['astra','down','…']);goal('Cuốn lịch');marker={x:7,y:1};
 }
 };
@@ -907,7 +908,7 @@ $('act').addEventListener('pointerdown',e=>{e.preventDefault();$('act').classLis
 for(const v of['pointerup','pointercancel'])$('stage').addEventListener(v,()=>{if(mini)mini.hold=0});
 $('stage').addEventListener('pointerdown',e=>{if(!room||e.target.closest('button'))return;if(mini){mini.jump();return}if(adv){adv();return}if(busy||!$('dlg').hidden)return;
  const r=$('view').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*vw/r.width/T+cam.x/T),y=Math.floor((e.clientY-r.top)*vh/r.height/T+cam.y/T);let o=at(x,y);if(!(o&&o.act)){const o2=folk.find(o=>!o.hide&&inside(o,x,y+1));if(o2)o=o2}
- if(o&&o.act){const p=findPath((a,b)=>Object.values(D).some(([i,j])=>inside(o,a+i,b+j)));if(p){path=p;want=o}}else{const p=findPath((a,b)=>a==x&&b==y);if(p){path=p;want=null}}});
+ if(o&&o.act){const p=findPath((a,b)=>near(o,a,b));if(p){path=p;want=o}}else{const p=findPath((a,b)=>a==x&&b==y);if(p){path=p;want=null}}});
 
 /* ---------- DRAW ---------- */
 const cv=$('view'),X=cv.getContext('2d');let vw=180,vh=240,low=mk(1,1),lx=low.getContext('2d'),K=1;
@@ -975,7 +976,7 @@ size();home();requestAnimationFrame(frame);
 {const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Patrick+Hand&display=swap';document.head.append(l)}
 window.claude?.hot?.snapshot?.(()=>({S:room&&load()||S,on:!!room}));
 const boot=d=>{if(d&&d.on&&d.S&&scenes[d.S.scene]){S=d.S;mode('play');go(S.scene)}};window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
-if(location.hash=='#test')window.__t={go:n=>{mode('play');go(n)},hero,cam,portrait,get busy(){return busy},get folk(){return folk},get things(){return things},get marker(){return marker},use:o=>use(o),step:o=>{run(o.step)},press,LOOK,enter,moveTo,get S(){return S},set S(v){S=v},get mini(){return mini},get iv(){return iv},get room(){return room},free,optBox,CHAT,GIFT,tale,blackhole,findPath};
+if(location.hash=='#test')window.__t={go:n=>{mode('play');go(n)},hero,cam,portrait,get busy(){return busy},get folk(){return folk},get things(){return things},get marker(){return marker},use:o=>use(o),step:o=>{run(o.step)},press,LOOK,enter,moveTo,get S(){return S},set S(v){S=v},get mini(){return mini},get iv(){return iv},get room(){return room},free,optBox,CHAT,GIFT,tale,blackhole,findPath,near,scale:()=>K};
 }
 </script>
 </body>
