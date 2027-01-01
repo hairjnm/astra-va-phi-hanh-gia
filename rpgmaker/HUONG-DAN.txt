@@ -1,0 +1,24 @@
+﻿ASTRA VÀ PHI HÀNH GIA - BẢN RPG MAKER MV (CHAPTER 1)
+
+MỞ DỰ ÁN
+1. Giải nén cả thư mục Astra-RPGMaker ra máy (đừng mở thẳng trong file zip).
+2. Mở RPG Maker MV, chọn File > Open Project, chọn file Game.rpgproject trong thư mục đó.
+3. Bấm nút Playtest (hình tam giác màu xanh) hoặc Ctrl + R để chơi thử. Nhớ lưu (Ctrl + S) trước khi chơi.
+
+CÁCH CHƠI
+Phím mũi tên để đi, giữ Shift để chạy, Enter hoặc Z để xem / nói chuyện, Esc để mở menu lưu game. Dùng chuột cũng được.
+
+SỬA LỜI THOẠI
+Bấm đúp vào bản đồ ở góc dưới bên trái, chuyển sang chế độ sự kiện (phím F6), rồi bấm đúp vào ô của nhân vật hay đồ vật.
+Trong khung Contents, bấm đúp vào dòng "Text" để sửa câu.
+Đổi nét mặt: trong cửa sổ Text, bấm đúp vào ảnh chân dung rồi chọn ô khác.
+Sửa lựa chọn: bấm đúp vào dòng "Show Choices". Câu có dấu ~ ở đầu là câu Astra không nói ra được.
+
+CÁC BẢN ĐỒ
+1 Mở đầu, 2 Phòng Astra (sáng), 3 Hành lang, 4 Lớp học, 5 Phòng Astra (đêm), 6 Biển trong mơ.
+Đoạn nhắn tin cuối chương nằm ở Database (F9) > Common Events > "Nhắn tin lúc 2 giờ 14".
+
+Ô TRÊN BẢN ĐỒ TRÔNG NHƯ TRỐNG
+Phòng được vẽ thành một ảnh nền (img/parallaxes). Ô trong suốt chỉ quy định chỗ nào đi được, chỗ nào không.
+
+Lệnh riêng của game (mục tiêu, điện thoại, ánh mắt...) được giải thích trong Plugin Manager (F10) > Astra > Help.
