@@ -1,6 +1,6 @@
 # Astra và phi hành gia
 
-**[Tải game (.zip, khoảng 20 MB)](https://github.com/hairjnm/astra-va-phi-hanh-gia/raw/main/tai-ve/Astra-va-phi-hanh-gia.zip)**
+**[Tải game (.zip, khoảng 28 MB)](https://github.com/hairjnm/astra-va-phi-hanh-gia/raw/main/tai-ve/Astra-va-phi-hanh-gia.zip)**
 
 Giải nén rồi bấm đúp vào `Astra va phi hanh gia.html`. Dùng được trên cả Windows lẫn Mac.
 

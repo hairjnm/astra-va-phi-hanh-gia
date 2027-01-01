@@ -4,14 +4,14 @@ const SRC=path.resolve(__dirname,process.env.WEB||'../index.html'),OUT=path.reso
 const put=(f,b)=>{const p=path.join(OUT,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,b)};
 (async()=>{
  let h=fs.readFileSync(SRC,'utf8');const k="if(location.hash=='#test')window.__t={";if(h.split(k).length!=2)throw 'anchor';
- h=h.replace(k,"window.__x={ROOM,sea,grade,R,drawer,floor,poster,SONGS,drawDog,deskArt,portrait,sprite,INK,PAPER,PINK,VISOR,T,canh,pic,axePic,tale,studies,keyItem,blackhole,S_:o=>{S=o},get bgc(){return bgc},get cv(){return cv},setG(g,s){G=g;seed=s;cnt=0},setLW(a,b){LW=a;LH=b},stop(){room=null}};\n"+k);
+ h=h.replace(k,"window.__x={napHinh,ROOM,sea,grade,R,drawer,floor,poster,SONGS,drawDog,deskArt,portrait,sprite,INK,PAPER,PINK,VISOR,T,canh,pic,axePic,tale,studies,keyItem,blackhole,S_:o=>{S=o},get bgc(){return bgc},get cv(){return cv},setG(g,s){G=g;seed=s;cnt=0},setLW(a,b){LW=a;LH=b},stop(){room=null}};\n"+k);
  fs.writeFileSync(__dirname+'/x.html',h);
  const br=await chromium.launch(),pg=await br.newPage({viewport:{width:816,height:624}});pg.on('pageerror',e=>console.log('ERR',e.message));
  await pg.goto('file://'+__dirname+'/x.html#test');
  const mali=fs.readFileSync(__dirname+'/../package/700Bold/Mali_700Bold.ttf').toString('base64'),ph=fs.readFileSync(__dirname+'/../package/400Regular/PatrickHand_400Regular.ttf').toString('base64');
  const files=await pg.evaluate(async({mali,ph})=>{
   for(const[n,d]of[['MaliX',mali],['PHX',ph]]){const f=new FontFace(n,`url(data:font/ttf;base64,${d})`);await f.load();document.fonts.add(f)}
-  const X=window.__x,F={},mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},out=(n,c)=>{F[n]=c.toDataURL('image/png').split(',')[1]},{R,INK,PAPER,PINK,VISOR}=X;
+  const X=window.__x;await X.napHinh;const F={},mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},out=(n,c)=>{F[n]=c.toDataURL('image/png').split(',')[1]},{R,INK,PAPER,PINK,VISOR}=X;
   const up=c=>{const a=mk(c.width*3,c.height*3),g=a.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(c,0,0,a.width,a.height);const b=mk(c.width*1.5,c.height*1.5),q=b.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(a,0,0,b.width,b.height);return b};
   const graded=(c,f='#2a1f35')=>{const b=mk(c.width,c.height),g=b.getContext('2d');g.drawImage(c,0,0);X.grade(g,0,0,c.width,c.height,f);g.globalCompositeOperation='destination-in';g.drawImage(c,0,0);return b};
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
