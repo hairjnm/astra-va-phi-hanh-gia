@@ -4,23 +4,24 @@
 <meta charset="utf-8">
 <title>Astra và phi hành gia</title>
 <meta name="description" content="Astra và phi hành gia: game tâm lý 2D, chơi ngay trên trình duyệt, Chapter 1 đến 7.">
-<link rel="stylesheet" href="css/game.css?v=71">
+<link rel="stylesheet" href="css/game.css?v=72">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 </head>
 <body>
 <div id="game">
  <div id="stage">
   <canvas id="view" aria-label="Màn hình game"></canvas>
-  <div id="hud" hidden><div id="goal"></div><button id="banbe">Bạn bè</button><button id="snd">Tắt nhạc</button><button id="home">Thoát</button></div>
+  <div id="hud" hidden><div id="goal"></div><button id="banbe" aria-label="Bạn bè"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.6"/><path d="M1.8 20q0-7 6.7-7t6.7 7"/><path d="M14.6 4.9a3.4 3.4 0 1 1 1 6.3M17 13.2q5.2.6 5.2 6.8"/></svg><span>Bạn bè</span></button><button id="trogiup" aria-label="Hướng dẫn">?</button><button id="snd" aria-label="Tắt nhạc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.3" cy="18" r="2.7"/><circle cx="17.3" cy="16" r="2.7"/><path class="cam" d="M2.5 2.5l19 19"/></svg><span>Tắt nhạc</span></button><button id="home" aria-label="Thoát"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H4v18h9M9 12h12M17 7.6l4.4 4.4-4.4 4.4"/></svg><span>Thoát</span></button></div>
 
   <div id="phone" hidden><div id="pframe"><div id="phead"><canvas id="pav" width="80" height="80"></canvas><span id="pname"></span><span id="pclock"></span></div><div id="plog" aria-live="polite"></div><div id="popt"></div><div id="pflash"></div></div></div>
   <div id="item" hidden><canvas id="icv" width="640" height="640" aria-label="Xem đồ vật"></canvas><p id="itxt"></p><div id="iopt"></div></div>
   <div id="tran" hidden></div>
   <button id="skip" hidden>Để cậu ấy dắt qua</button>
+  <div id="hd" role="status" hidden></div>
   <div id="dlg" hidden><canvas id="face" width="400" height="400"></canvas><div id="box"><div id="who"></div><div id="txt" aria-live="polite"></div><div id="opts"></div><div id="more"></div></div></div>
   <div id="eyes" hidden></div>
   <div id="fade"><p id="line"></p></div>
-  <section id="title" class="cover"><h1>Astra và phi&nbsp;hành gia</h1><p>Chapter 1 đến 7</p><div class="acts"><button class="big" id="new">Chơi từ đầu</button><button class="big alt" id="cont" hidden>Chơi tiếp</button><button class="big alt" id="chonch">Chọn chapter</button></div></section>
+  <section id="title" class="cover"><h1>Astra và phi&nbsp;hành gia</h1><p>Chapter 1 đến 7</p><div class="acts"><button class="big" id="new">Chơi từ đầu</button><button class="big alt" id="cont" hidden>Chơi tiếp</button><button class="big alt" id="chonch">Chọn chapter</button><button class="big alt" id="xemhd">Hướng dẫn</button></div></section>
   <section id="chon" class="cover" hidden><h2>Chọn chapter</h2><div id="dsch"></div><button class="big" id="chonve">Quay lại</button></section>
   <div id="than" hidden></div>
   <section id="warn" class="cover" hidden><h2>Trước khi vào game</h2><p>Game có yếu tố nhạy cảm, có thể không phù hợp với một số người chơi.</p><div class="acts"><button class="big" id="go">Mình sẵn sàng</button><button class="big alt" id="back">Để hôm khác</button></div></section>
@@ -29,24 +30,25 @@
  <div id="pad"><div id="cross"><button data-d="up" aria-label="Lên"></button><button data-d="left" aria-label="Trái"></button><i></i><button data-d="right" aria-label="Phải"></button><button data-d="down" aria-label="Xuống"></button></div><button id="act">Xem</button></div>
 </div>
 
-<script src="js/00-hinh.js?v=71"></script>
-<script src="js/01-may.js?v=71"></script>
-<script src="js/02-danh.js?v=71"></script>
-<script src="js/03-hinh-quai.js?v=71"></script>
-<script src="js/04-quai.js?v=71"></script>
-<script src="js/05-canh.js?v=71"></script>
-<script src="js/06-ban-do.js?v=71"></script>
-<script src="js/07-tro-nho.js?v=71"></script>
-<script src="js/08-phong.js?v=71"></script>
-<script src="js/09-phu.js?v=71"></script>
-<script src="js/19-tin-nhan.js?v=71"></script>
-<script src="js/20-chuong-1.js?v=71"></script>
-<script src="js/21-chuong-2.js?v=71"></script>
-<script src="js/22-chuong-3.js?v=71"></script>
-<script src="js/23-chuong-4.js?v=71"></script>
-<script src="js/24-chuong-5.js?v=71"></script>
-<script src="js/25-chuong-6.js?v=71"></script>
-<script src="js/26-chuong-7.js?v=71"></script>
-<script src="js/99-chay.js?v=71"></script>
+<script src="js/00-hinh.js?v=72"></script>
+<script src="js/01-may.js?v=72"></script>
+<script src="js/02-danh.js?v=72"></script>
+<script src="js/03-hinh-quai.js?v=72"></script>
+<script src="js/04-quai.js?v=72"></script>
+<script src="js/05-canh.js?v=72"></script>
+<script src="js/06-ban-do.js?v=72"></script>
+<script src="js/07-tro-nho.js?v=72"></script>
+<script src="js/08-phong.js?v=72"></script>
+<script src="js/09-phu.js?v=72"></script>
+<script src="js/10-huong-dan.js?v=72"></script>
+<script src="js/19-tin-nhan.js?v=72"></script>
+<script src="js/20-chuong-1.js?v=72"></script>
+<script src="js/21-chuong-2.js?v=72"></script>
+<script src="js/22-chuong-3.js?v=72"></script>
+<script src="js/23-chuong-4.js?v=72"></script>
+<script src="js/24-chuong-5.js?v=72"></script>
+<script src="js/25-chuong-6.js?v=72"></script>
+<script src="js/26-chuong-7.js?v=72"></script>
+<script src="js/99-chay.js?v=72"></script>
 </body>
 </html>

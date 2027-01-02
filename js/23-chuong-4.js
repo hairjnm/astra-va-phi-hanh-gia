@@ -45,15 +45,16 @@ async c4bed(){
   giuong:async()=>{if(!d)return talk(['astra','down','Ngăn kéo vẫn đang hở.']);await nam(['astra','down','Mai chắc mọi người quên rồi.']);go('c4giay')}});
  goal('Ngăn kéo');marker={x:7,y:3};await light();await talk('10 giờ 50.')},
 async c4giay(){ // hành tinh giấy, THE COLLECTOR
- const di=nguoiTruoc('astro',[[8,30],[8,22],[8,11]],{v:230,loi:['Đừng mở.','Đừng lên tiếng.','Hết chỗ cất rồi.'],gui(tr,A,chu){tr.may4={x:A.x,y:A.y-16,t:0,chu}}});
- const p=tran({ban:BAN.giay,chu:{a:'phongbi',b:'hoadon',c:'nguoigiay'},nen:'giay',boss:'collector',nhac:'giay',nguoi:()=>[di],phu:phu4,luat(tr,dt){di.buoc(tr,dt);luat4(tr,dt)},vaovung(tr,z){goal(['','Gõ cửa thì đứng yên','Nấp dưới gầm cũng được',''][z]||'')},
+ const di=nguoiTruoc('astro',choDoi(BAN.giay),{v:230,loi:['Đừng mở.','Đừng lên tiếng.','Đừng bật đèn.','Đừng trả lời.','Hết chỗ cất rồi.'],gui(tr,A,chu){tr.may4={x:A.x,y:A.y-16,t:0,chu}}});
+ const p=tran({ban:BAN.giay,chu:{a:'phongbi',b:'hoadon',c:'nguoigiay'},nen:'giay',boss:'collector',nhac:'giay',nguoi:()=>[di],phu:phu4,luat(tr,dt){di.buoc(tr,dt);luat4(tr,dt)},vaovung(tr,z){goal(['Đuổi theo phi hành gia','Gõ cửa thì đứng yên','Nấp dưới gầm cũng được','Tìm đường qua mấy kệ giấy','Có ai đứng sau cánh cửa',''][z]||'')},
   tren(g,tr,t){const m=tr.may4;if(m){const u=m.t,x=m.x+(tr.P.x-m.x)*u,y=m.y+(tr.P.y-20-m.y)*u-Math.sin(u*3.1)*26;veDan(g,{x,y,vx:tr.P.x-m.x,vy:tr.P.y-m.y+1,k:'giay',g:0},t)}},
   manh:{1:()=>talk('Một tờ hoá đơn. Dòng cuối có người tính lại bằng bút chì. Ba lần. Ra ba số khác nhau.'),
    2:()=>talk('Một chiếc máy bay gấp bằng giấy có chữ đỏ.',['kid','smile','Giấy này chữ đẹp ghê ba.'],['dad','','Ừ. Giấy xịn đó. Bay tuốt tới sao Hoả luôn.']),
    3:()=>talk('Một ổ khoá. Rồi một ổ nữa. Bốn ổ, cho một cánh cửa.',['astra','worry','Khoá để ai khỏi vào… hay khỏi ra?']),
+   4:()=>talk('Một tờ lịch cũ. Ngày 30 được khoanh đỏ, khoanh nhiều lần tới rách giấy.',['kid','smile','Ngày mình chơi trốn tìm!'],['dad','','…Ừ. Đúng ngày đó đó.']),
    P:()=>talk('Một con dấu gỗ hình vuông, mực còn ướt. Chữ khắc ngược.','Astra ấn thử lên mu bàn tay. Đọc được hai chữ cuối.','“…TỪ CHỐI”.')},
-  hinhmanh:{1(g,x,y){R(g,INK,x-6,y-14,12,15);R(g,'#fff',x-5,y-13,10,13);for(let i=0;i<4;i++)R(g,i==3?'#d23b4a':'#9a93a4',x-3,y-11+i*3,6,1)},2(g,x,y){veDan(g,{x,y:y-7,vx:1,vy:-.6,k:'giay',g:0},0)},3(g,x,y){R(g,INK,x-6,y-9,12,10);R(g,'#caa35a',x-5,y-8,10,8);g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.arc(x,y-9,4,3.14,0);g.stroke();R(g,INK,x-1,y-6,2,4)},P(g,x,y){R(g,INK,x-6,y-4,12,5);R(g,'#d23b4a',x-5,y-3,10,3);R(g,INK,x-3,y-13,6,9);R(g,'#8a5a3e',x-2,y-12,4,8)}}}),tr=TR;
- tr.dung++;await light();await talk('Thư chất thành tường. Không bức nào có người nhận.',['astra','worry','Ở đây toàn giấy.'],'Phía xa, cậu ấy giơ tay ra hiệu. Không có tiếng rè nào.');tr.dung--;goal('Đuổi theo phi hành gia');
+  hinhmanh:{1(g,x,y){R(g,INK,x-6,y-14,12,15);R(g,'#fff',x-5,y-13,10,13);for(let i=0;i<4;i++)R(g,i==3?'#d23b4a':'#9a93a4',x-3,y-11+i*3,6,1)},2(g,x,y){veDan(g,{x,y:y-7,vx:1,vy:-.6,k:'giay',g:0},0)},3(g,x,y){R(g,INK,x-6,y-9,12,10);R(g,'#caa35a',x-5,y-8,10,8);g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.arc(x,y-9,4,3.14,0);g.stroke();R(g,INK,x-1,y-6,2,4)},4(g,x,y){R(g,INK,x-8,y-15,16,16);R(g,'#fff',x-7,y-14,14,14);R(g,'#d23b4a',x-7,y-14,14,3);for(let i=0;i<9;i++)R(g,'#9a93a4',x-5.5+i%3*4.4,y-9.4+(i/3|0)*3,2,1.3);g.strokeStyle='#d23b4a';g.lineWidth=1.3;g.beginPath();g.arc(x+4.2,y-2.8,2.9,0,7);g.stroke()},P(g,x,y){R(g,INK,x-6,y-4,12,5);R(g,'#d23b4a',x-5,y-3,10,3);R(g,INK,x-3,y-13,6,9);R(g,'#8a5a3e',x-2,y-12,4,8)}}}),tr=TR;
+ tr.dung++;await light();if(!tr.tiep){await talk('Thư chất thành tường. Không bức nào có người nhận.',['astra','worry','Ở đây toàn giấy.'],'Phía xa, cậu ấy giơ tay ra hiệu. Không có tiếng rè nào.');goal('Đuổi theo phi hành gia')}tr.dung--;
  await p;go('c4ban')},
 async c4ban(){ // tàu đang tàng hình
  ROOM.phongkhach.con=2;ROOM.phongkhach.toi=1;enter('phongkhach',4,8,'up');hero.who='kid';hero.carry='bunny';play('papa');banKhach('Trên bàn có một xấp giấy chữ đỏ. Ba lấy tờ báo che lại.');const ba=person('dad',8,7,'left',0,{solid:0});await light();

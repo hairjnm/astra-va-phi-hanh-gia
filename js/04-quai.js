@@ -128,7 +128,7 @@ const BOSS={
    /* gõ cửa: đứng yên */
    tr.gocua&&tr.gocua(nut()?2.6:2.2);yield 1.5;b.soi=1;yield nut()?2.8:2.4;b.soi=0;yield .5;
    if(n++%2==0){DON.nói(b,'Tịch thu.');const P=tr.P;yield .5;tr.khoa=nut()?11:8;HT.ve(tr);sfx('XOẸT',50,40);blip(36,.3,.16,'sawtooth');yield .7}
-   yield DON.toi(b,...DON.gioihan(tr,tr.P.x,tr.P.y-54),1);for(let k=0;k<(nut()?3:2);k++){const y=tr.P.y-4;for(let x=1;x<tr.W-1;x+=2)DON.roi(tr,x*T+16,y,{w:32,h:15,T:.85,c:'#d23b4a',tieng:x==1?35:0});yield .8}yield .6;
+   yield DON.toi(b,...DON.gioihan(tr,tr.P.x,tr.P.y-54),1);for(let k=0;k<(nut()?3:2);k++){const y=tr.P.y-4,q=tr.phong;for(let x=q.x0;x<=q.x1;x+=2)DON.roi(tr,x*T+16,y,{w:32,h:15,T:.85,c:'#d23b4a',tieng:x==q.x0?35:0});yield .8}yield .6;
    if(tr.E.filter(e=>!e.chet).length<2){for(const k of['phongbi','hoadon']){const[x,y]=DON.quanh(tr,80);tr.taoQ(k,x,y)}yield .7}yield DON.toi(b,b.x0,b.y0,.8)}},
   async sau(b,tr){await talk('Từng tờ rơi xuống. Trên tờ nào cũng có cùng một cái tên. Nét mực nhoè, không đọc được.')}},
  /* ---- Chapter 5 ---- */
@@ -159,10 +159,10 @@ const BOSS={
  audience:{ten:'THE AUDIENCE',hinh:'audience',hp:165,r:30,cao:40,co:122,mau:'#c9455c',canh:b=>b.hp<b.max*.4?'nut':'',
   async mo(b,tr){b.lo=1;await sleep(500);await gioithieu('audience','Cả khán đài quay lại.','Họ vỗ tay. Đều lắm.');await talk(['astra','ok','…Mình đã làm gì đâu mà vỗ.'],'Tiếng vỗ tay làm nó khoẻ lên. Đánh đúng nhịp thì mới đau.')},
   don:function*(b,tr){const nut=()=>b.hp<b.max*.4,choNhip=function*(){const q=tr.nhip;do yield .03;while(tr.nhip==q)};let da=0;for(;;){
-   if(nut()&&!da){da=1;tr.lech=1;song=null;DON.nói(b,'HAY! HAY! HAY!');yield .5;tr.dung++;talk('Đánh đúng nhịp không còn tác dụng nữa.','Ở hàng ghế cuối, có ai đó đang vỗ tay. Lệch hẳn.').then(()=>tr.dung--);yield .2;play('hat')}
+   if(nut()&&!da){da=1;tr.lech=1;song=null;DON.nói(b,'HAY! HAY! HAY!');yield .5;if(!tr.dalech){tr.dalech=1;tr.dung++;talk('Đánh đúng nhịp không còn tác dụng nữa.','Ở hàng ghế cuối, có ai đó đang vỗ tay. Lệch hẳn.').then(()=>tr.dung--)}yield .2;play('hat')}
    for(let j=0;j<4;j++){yield* choNhip();DON.tron(tr,b.x,b.y-36,nut()?13:10,74,'vong',{a:j*.3,r:6});if(!nut())b.hp=Math.min(b.max,b.hp+1.2)}yield .4;
    for(let j=0;j<5;j++){yield* choNhip();const P=tr.P;DON.roi(tr,P.x+P.dx*18,P.y+P.dy*14,{r:20,T:.72,c:'#fff6cf',keo:.3,tieng:70})}yield .5;
-   yield DON.toi(b,...DON.gioihan(tr,tr.P.x,tr.P.y-60,34),1);for(let j=0;j<2;j++){yield* choNhip();for(let x=1;x<tr.W-1;x+=2)if((x+j*2)%4<2)DON.roi(tr,x*T+16,(tr.H-5)*T/1.6,{w:28,h:(tr.cong.at(-1).y-2)*T,T:.95,c:'#b8364d',tieng:x<3?34:0});yield 1}yield .4;
+   yield DON.toi(b,...DON.gioihan(tr,tr.P.x,tr.P.y-60,34),1);for(let j=0;j<2;j++){yield* choNhip();const q=tr.phong;for(let x=0;x<=q.x1-q.x0;x+=2)if((x+j*2)%4<2)DON.roi(tr,(q.x0+x)*T+16,(q.y0+q.y1+1)*T/2,{w:28,h:(q.y1-q.y0)*T,T:1.05,c:'#b8364d',tieng:x<3?34:0});yield 1}yield .4;
    if(tr.E.filter(e=>!e.chet).length<2){for(const k of['gang','ghe']){const[x,y]=DON.quanh(tr,80);tr.taoQ(k,x,y)}}yield DON.toi(b,b.x0,b.y0,.8);yield .4}},
   async sau(b,tr){await talk('Đèn khán đài tắt từng hàng một.','Chỉ còn một người ở hàng cuối. Người đó vẫn vỗ, chậm, sai nhịp.')}}
 };

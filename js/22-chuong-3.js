@@ -187,14 +187,15 @@ async c3toys(){ // phòng ngủ ngày xưa, phóng to: lên dây cót cho con th
  marker={x:6,y:17};canhWide('cua');await light();await sleep(800);await pause(3600);noPicture();await talk('Trần nhà cao quá. Không món đồ chơi nào còn dây cót.');goal('Lại gần cậu ấy');
 },
 async c3choi(){ // hành tinh đồ chơi, THE BUSINESSMAN
- goal('');const di=nguoiTruoc('bunny',[[8,34],[8,23]],{v:170});
- const p=tran({ban:BAN.dochoi,chu:{a:'linh',b:'hopbat',c:'xe'},nen:'do',boss:'businessman',nhac:'giay',nguoi:()=>[di],luat:(tr,dt)=>di.buoc(tr,dt),vaovung(tr,z){goal(['','Đuổi theo con thỏ','Con thỏ chạy chậm lại rồi',''][z]||'')},
+ goal('');const di=nguoiTruoc('bunny',choDoi(BAN.dochoi),{v:170});
+ const p=tran({ban:BAN.dochoi,chu:{a:'linh',b:'hopbat',c:'xe'},nen:'do',boss:'businessman',nhac:'giay',nguoi:()=>[di],luat:(tr,dt)=>di.buoc(tr,dt),vaovung(tr,z){goal(['Đuổi theo con thỏ','Đuổi theo con thỏ','Con thỏ chạy chậm lại rồi','Bắt con thỏ','Có tiếng giày da ở phía trên',''][z]||'')},
   manh:{1:()=>talk('Một hộp lính chì. Mười hai ngăn, mỗi ngăn ghi một tháng.',['dad','','Ba lãnh lương rồi nè. Đoán coi trong túi có gì?'],'Từ tháng Chín trở đi, ngăn nào cũng trống.'),
    2:()=>talk('Một tấm thẻ nhựa to bằng cái bàn. Tên và ảnh đã bị cạo mất.','Chỉ còn đọc được hai chữ “NHÂN VIÊN”.'),
    3:()=>talk('Một chiếc điện thoại đồ chơi. Ống nghe để lệch ra ngoài.',['dad','','Dạ. Dạ, em hiểu.'],['dad','','Dạ tại nhà em còn cháu nhỏ…'],'Tút. Tút. Tút.',['astra','worry','Ba đang nói với ai vậy?']),
+   4:()=>talk('Một cái đồng hồ đồ chơi. Hai kim dán cứng ở năm giờ rưỡi.',['kid','smile','Năm giờ rưỡi là ba về!'],'Astra thử xoay kim. Nó không nhúc nhích.'),
    P:()=>talk('Con thỏ chạy chậm dần. Rồi đứng hẳn.',['astra','ok','Bắt được rồi.'],'Bụng nó vẫn còn ấm.')},
-  hinhmanh:{1(g,x,y){R(g,INK,x-10,y-9,20,10);R(g,'#8a5a3e',x-9,y-8,18,8);for(let i=0;i<8;i++)R(g,i<5?'#c9384a':'#4a2e22',x-8+i%4*4.3,y-7+(i/4|0)*4,3,3)},2(g,x,y){R(g,INK,x-8,y-12,16,13);R(g,'#f3ecdf',x-7,y-11,14,11);R(g,'#9a93a4',x-5,y-9,5,6);R(g,'#8d2f42',x+1,y-8,5,1);R(g,'#8d2f42',x+1,y-5,5,1)},3(g,x,y){R(g,INK,x-8,y-8,16,9);R(g,'#c8313f',x-7,y-7,14,7);R(g,'#fff',x-3,y-6,6,5);R(g,INK,x+7,y-4,7,4);R(g,'#ffd34a',x+8,y-3,5,2)},P(g,x,y,t){pic(g,'bunny',x-8,y-13,t)}}}),tr=TR;
- tr.dung++;await light();await talk(['astra','worry','Con thỏ chạy lối này mà.'],'Mấy món đồ chơi tự lên dây cót cho mình.');tr.dung--;goal('Đuổi theo con thỏ');
+  hinhmanh:{1(g,x,y){R(g,INK,x-10,y-9,20,10);R(g,'#8a5a3e',x-9,y-8,18,8);for(let i=0;i<8;i++)R(g,i<5?'#c9384a':'#4a2e22',x-8+i%4*4.3,y-7+(i/4|0)*4,3,3)},2(g,x,y){R(g,INK,x-8,y-12,16,13);R(g,'#f3ecdf',x-7,y-11,14,11);R(g,'#9a93a4',x-5,y-9,5,6);R(g,'#8d2f42',x+1,y-8,5,1);R(g,'#8d2f42',x+1,y-5,5,1)},3(g,x,y){R(g,INK,x-8,y-8,16,9);R(g,'#c8313f',x-7,y-7,14,7);R(g,'#fff',x-3,y-6,6,5);R(g,INK,x+7,y-4,7,4);R(g,'#ffd34a',x+8,y-3,5,2)},4(g,x,y){g.fillStyle=INK;g.beginPath();g.arc(x,y-7,8.5,0,7);g.fill();g.fillStyle='#ffd34a';g.beginPath();g.arc(x,y-7,7.5,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x,y-7,5.6,0,7);g.fill();g.strokeStyle=INK;g.lineWidth=1.4;g.beginPath();g.moveTo(x,y-2.4);g.lineTo(x,y-7);g.lineTo(x+1.4,y-4);g.stroke();R(g,INK,x-7,y-16,4,3);R(g,INK,x+3,y-16,4,3)},P(g,x,y,t){pic(g,'bunny',x-8,y-13,t)}}}),tr=TR;
+ tr.dung++;await light();if(!tr.tiep){await talk(['astra','worry','Con thỏ chạy lối này mà.'],'Mấy món đồ chơi tự lên dây cót cho mình.');goal('Đuổi theo con thỏ')}tr.dung--;
  await p;go('c3sep');
 },
 async c3sep(){ // ba còn sống, Astra còn bé: ông sếp tới nhà

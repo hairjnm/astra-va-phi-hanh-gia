@@ -2,7 +2,7 @@
 
 **[Chơi ngay trên trình duyệt](https://hairjnm.github.io/astra-va-phi-hanh-gia/)** (Chapter 1 đến 7)
 
-Chơi được trên máy tính và điện thoại, không cần cài đặt. Game tự lưu sau mỗi cảnh, trong trình duyệt đang dùng.
+Chơi được trên máy tính và điện thoại, không cần cài đặt. Game tự lưu sau mỗi cảnh và ở mỗi vạch bút, trong trình duyệt đang dùng.
 
 Game có yếu tố nhạy cảm, có thể không phù hợp với một số người chơi.
 
@@ -18,6 +18,10 @@ Game có yếu tố nhạy cảm, có thể không phù hợp với một số n
 | Gọi bạn bè | 1, 2, 3, 4 | Chạm vào mặt bạn |
 
 Thân với ai trên 60% thì gọi được người đó trong giấc mơ.
+
+Game chỉ cách chơi ngay lúc gặp lần đầu. Muốn xem lại thì bấm nút `?` ở góc trên, hoặc “Hướng dẫn” ở màn hình chính.
+
+Trong mỗi giấc mơ có năm vạch bút, như vạch trên tờ lịch ở nhà. Chạy ngang qua là gạch thêm một nét: máu đầy lại, game lưu lại, lỡ ngã thì dậy ở vạch gần nhất.
 
 ## Trong repo
 

@@ -158,15 +158,16 @@ async suit(){
 },
 /* hành tinh socola: phi hành gia chạy trước, bánh kẹo bị điều khiển, THE MED */
 async c2moon(){
- goal('');const di=nguoiTruoc('astro',[[8,34],[8,24],[8,12]],{loi:['… rè … nhanh lên.','… rè … lối này.','… rè … đừng uống gì hết.']});let day=0;
+ goal('');const di=nguoiTruoc('astro',choDoi(BAN.socola),{loi:['… rè … nhanh lên.','… rè … lối này.','… rè … sông ngọt lắm. Đừng nếm.','… rè … còn một đoạn nữa.','… rè … đừng uống gì hết.']});let day=0;
  const p=tran({ban:BAN.socola,chu:{a:'keomut',b:'keodeo',c:'banhquy'},nen:'choc',boss:'med',nhac:'run',nguoi:()=>[di],luat:(tr,dt)=>{di.buoc(tr,dt);if(!day&&tr.E.some(e=>e.chet&&e.tinh)){day=1;tr.dung++;talk('Cái kẹo mở mắt ra. Hai vòng xoáy biến mất.',['astra','worry','Ơ… cậu tỉnh rồi hả?']).then(()=>tr.dung--)}},
-  vaovung(tr,z){goal(['','Đuổi theo phi hành gia','Tìm đường qua cổng kẹo',''][z]||'')},
+  vaovung(tr,z){goal(['Đuổi theo phi hành gia','Đuổi theo phi hành gia','Qua sông','Tìm đường qua cổng kẹo','Có thứ gì đó rất to ở phía trên',''][z]||'')},
   manh:{1:()=>talk('Một ổ bánh mì cắm thẳng xuống đất, như một cái cọc.',['astra','ok','Ai chấm dở rồi bỏ lại đây vậy?']),
    2:()=>talk('Một chiếc thuyền bánh quy mắc bên bờ sông. Đằng mũi đã bị cắn mất một nửa.',['astra','worry','…Chuyện này mình nghe rồi. Mà không nhớ khúc sau.']),
    3:()=>talk('Một vỉ thuốc rỗng, to bằng cánh cửa.',['kid','smile','Mẹ ăn kẹo hả?'],['me','','Ừ. Kẹo của mẹ.'],['kid','ok','Cho con với.'],['me','','Kẹo này đắng.'],['astra','down','…']),
+   4:()=>talk('Một cái ly nhựa có in mặt cười. Còn nửa ly nước. Mép ly dính một vệt son.',['kid','ok','Ba ơi, mẹ ngủ từ sáng tới giờ.'],['dad','','Suỵt. Để mẹ ngủ.']),
    P:()=>talk('Một mảnh giấy bạc gói socola, mắc giữa hai cây kẹo.','Astra vuốt phẳng, cho vào túi áo.')},
-  hinhmanh:{1(g,x,y){R(g,INK,x-4,y-17,8,18);R(g,'#d9a566',x-3,y-16,6,16);R(g,'#b07a42',x-3,y-12,6,1);R(g,'#b07a42',x-3,y-8,6,1)},2(g,x,y){R(g,INK,x-10,y-8,20,8);R(g,'#d9a566',x-9,y-7,18,5);R(g,'#5d3424',x-4,y-6,2,2);R(g,'#5d3424',x+3,y-5,2,2);R(g,'#e7b98d',x+6,y-8,5,5)},3(g,x,y){R(g,INK,x-9,y-14,18,15);R(g,'#c8cfd6',x-8,y-13,16,13);for(let i=0;i<6;i++)R(g,'#8a94a6',x-6+i%3*5,y-11+(i/3|0)*6,3,4)},P(g,x,y,t){R(g,INK,x-6,y-9,12,10);R(g,'#dfe6ee',x-5,y-8,10,8);R(g,'#fff',x-4+(t*6|0)%6,y-8,2,8);R(g,'#8a3a4a',x-5,y-3,10,3)}}}),tr=TR;
- tr.dung++;await light();await talk(['astra','panic','…Mình đang đứng trên socola.'],['astro','','… rè … theo tớ.']);await talk(['astra','worry','Này! Chờ với!'],'Mấy cái kẹo quay lại. Mắt chúng xoáy tròn.');tr.dung--;goal(huongDan());if(tr.ban.length)setTimeout(()=>{if(TR==tr&&!tr.zone)goal(`Bấm vào hình ${NAME[tr.ban[0].w]} để gọi cậu ấy tới`)},14000);
+  hinhmanh:{1(g,x,y){R(g,INK,x-4,y-17,8,18);R(g,'#d9a566',x-3,y-16,6,16);R(g,'#b07a42',x-3,y-12,6,1);R(g,'#b07a42',x-3,y-8,6,1)},2(g,x,y){R(g,INK,x-10,y-8,20,8);R(g,'#d9a566',x-9,y-7,18,5);R(g,'#5d3424',x-4,y-6,2,2);R(g,'#5d3424',x+3,y-5,2,2);R(g,'#e7b98d',x+6,y-8,5,5)},3(g,x,y){R(g,INK,x-9,y-14,18,15);R(g,'#c8cfd6',x-8,y-13,16,13);for(let i=0;i<6;i++)R(g,'#8a94a6',x-6+i%3*5,y-11+(i/3|0)*6,3,4)},4(g,x,y){R(g,INK,x-6,y-13,12,14);R(g,'#fff6e0',x-5,y-12,10,12);R(g,'#9fd0e0',x-5,y-6,10,6);R(g,INK,x-3,y-9,1.6,1.6);R(g,INK,x+1.4,y-9,1.6,1.6);R(g,INK,x-3,y-5,6,1);R(g,'#c9384a',x+1,y-13,4,1.6)},P(g,x,y,t){R(g,INK,x-6,y-9,12,10);R(g,'#dfe6ee',x-5,y-8,10,8);R(g,'#fff',x-4+(t*6|0)%6,y-8,2,8);R(g,'#8a3a4a',x-5,y-3,10,3)}}}),tr=TR;
+ tr.dung++;await light();if(!tr.tiep){await talk(['astra','panic','…Mình đang đứng trên socola.'],['astro','','… rè … theo tớ.']);await talk(['astra','worry','Này! Chờ với!'],'Mấy cái kẹo quay lại. Mắt chúng xoáy tròn.');goal('Đuổi theo phi hành gia')}tr.dung--;
  await p;S.f.candy=1;go('c2tau');
 },
 async c2tau(){
