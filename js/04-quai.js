@@ -98,7 +98,27 @@ Object.assign(SONGS,{
  hat:{bpm:100,w:'square',v:.04,a:[60,0,64,0,67,0,64,0,59,0,62,0,67,0,62,0,57,0,60,0,64,0,60,0,55,0,59,0,62,65,62,59],pad:[[48,55],[47,55],[45,52],[43,50]]}});
 
 /* ==================== BOSS ==================== */
-const gioithieu=async(ten,...loi)=>{canhWide('boss',{m:ten});blip(33,1.4,.16,'sawtooth');blip(34,1.4,.1,'sawtooth');await sleep(900);for(const l of loi)await talk(l);if(!loi.length)await pause(1700);noPicture()};
+/* màn boss hiện hình. Lần đầu: điềm báo bò lại gần, tim đập → tối → áp sát → im → đập thẳng vào mặt, tên cào lên. Gặp lại thì chỉ còn cú đập cuối.
+   Không quá ba lần đổi sáng tối một giây; ai tắt hiệu ứng chuyển động thì chỉ có tranh đứng yên đổi nhau. */
+const DAGAP={},TIENGBOSS={med:[['sine',74,.05],['sine',78,.05]],businessman:[['square',40,.03],['square',46,.03]],collector:[['triangle',88,.06],['square',34,.03]],portrait:[['triangle',83,.07],['triangle',82,.07]],vermin:[['sawtooth',45,.05],['sawtooth',46,.05]],audience:[['square',52,.03],['triangle',64,.05]]};
+const gamRu=(v=1)=>{if(!ac||mute)return;const t=ac.currentTime,o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o2.type='sawtooth';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(34,t+1.1);o2.frequency.setValueAtTime(159,t);o2.frequency.exponentialRampToValueAtTime(37,t+1.2);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.26*v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);o.connect(g);o2.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+1.6);o2.stop(t+1.6);hit(t,.5*v,.5)};
+const TENBOSS=(g,t,ten)=>{ // tên cào lên từng chữ
+ const s='THE '+ten.toUpperCase(),w=Math.min(20,216/s.length);g.save();g.translate(136,184);g.rotate(-.025);const W=s.length*w/2+12,k=calm?1:Math.min(1,t/.16);g.fillStyle='#07050a';g.beginPath();for(let i=0;i<=24;i++)g.lineTo(-W+2*W*k*i/24,-14+Math.sin(i*2.3)*2.2);for(let i=24;i>=0;i--)g.lineTo(-W+2*W*k*i/24,13+Math.sin(i*1.9+1)*2.4);g.fill();
+ g.textAlign='center';g.textBaseline='middle';const n=calm?99:(t-.14)/.05;for(let i=0;i<s.length&&i<n;i++){const j=calm?0:seed,x=(i-(s.length-1)/2)*w;g.save();g.translate(x+Math.sin(i*7+j*5)*.5,Math.sin(i*5+j*3)*.9);g.rotate(Math.sin(i*3.7+j*2)*.06);g.font=`700 ${w*1.28+Math.sin(i*4)*2}px Mali`;g.fillStyle='#e02a4a';g.fillText(s[i],1,.9);g.fillStyle='#fff6ea';g.fillText(s[i],0,0);g.restore()}
+ g.strokeStyle='#07050a';g.lineWidth=.7;g.beginPath();for(let i=0;i<5;i++){const x=-W*.8+i*W*.4;if(t>.3+i*.05||calm){g.moveTo(x+8,-11);g.lineTo(x-5,11)}}g.stroke();g.restore()};
+const gioithieu=async(ten,...loi)=>{const f=(a,t,p,x,y)=>ongkinh(g_,a,t,p,x);let g_;const den=()=>{g_.fillStyle='#050308';g_.fillRect(0,0,272,208)},bat=()=>performance.now()/1000;const cu=DAGAP[ten];DAGAP[ten]=1;
+ const dat=ve=>{const t0=bat();picture((g,t)=>{g_=g;g.save();g.beginPath();g.rect(0,0,272,208);g.clip();ve(t,bat()-t0);g.restore()},1);$('item').classList.add('tran')};
+ const tim=(m=31,v=.3)=>{blip(m,.15,v,'triangle');setTimeout(()=>blip(m-2,.13,v*.66,'triangle'),170)};
+ song=null;
+ if(!cu){
+  const L=2.5;dat((t,u)=>{const k=Math.min(1,u/L);ongkinh(g_,'b'+ten+'1',t,[.5,.5,calm?1:1.02+.26*k*k]);if(!calm){const a=Math.max(0,1-u/.5);g_.globalAlpha=a;den();g_.globalAlpha=Math.max(0,Math.min(1,(u-L+.1)/.1));den();g_.globalAlpha=1}});
+  tim();await sleep(900);tim(31,.34);for(const[w,m,v]of TIENGBOSS[ten]||[])blip(m,1.5,v,w);await sleep(760);tim(32,.38);await sleep(560);tim(33,.42);await sleep(330);
+  dat(()=>den());await sleep(520);
+  const g0=.95;dat((t,u)=>{const k=Math.min(1,u/g0),r=calm?0:.5+k*1.6;g_.save();g_.translate(Math.sin(u*61)*r,Math.cos(u*53)*r);ongkinh(g_,'b'+ten+'2',t,[.5,.5,calm?1:1.05+.5*k*k]);g_.restore()});blip(91,.9,.05,'sawtooth');blip(90,.9,.05,'sawtooth');blip(28,.9,.2,'sawtooth');await sleep(g0*1000);
+  dat(()=>den());await sleep(620)}
+ /* cú đập */
+ dat((t,u)=>{const k=calm?1:Math.min(1,u/.14),z=1.02+.8*(1-k)*(1-k)+(calm?0:.008*Math.sin(u*1.9)),r=calm?0:Math.max(0,1-u/.75)*5;g_.save();g_.translate(Math.sin(u*70)*r,Math.cos(u*57)*r*.8);ongkinh(g_,'boss'+ten,t,[.5,.5,z],calm?0:Math.sin(u*41)*r*.0035);g_.restore();if(!calm&&u<.12){g_.globalAlpha=.85*(1-u/.12);g_.fillStyle='#fff0e6';g_.fillRect(0,0,272,208);g_.globalAlpha=1}if(u>.55)TENBOSS(g_,u-.55,ten)});
+ gamRu(cu?.7:1);blip(26,1.6,.24,'sawtooth');blip(27,1.5,.16,'sawtooth');await sleep(560);for(let i=0;i<4;i++){blip(70+i*3,.03,.06,'square');await sleep(75)}await sleep(cu?500:900);$('item').classList.remove('tran');for(const l of loi)await talk(l);if(!loi.length)await pause(1500);noPicture()};
 const BOSS={
  /* ---- Chapter 2 ---- */
  med:{ten:'THE MED',hinh:'med',hp:150,r:24,cao:40,co:104,mau:'#d8435c',nhun:3,canh:b=>b.hp<b.max*.5?'nut':'',

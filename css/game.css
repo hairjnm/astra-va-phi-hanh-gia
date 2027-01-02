@@ -136,7 +136,7 @@ body{background:#000}
 #than{position:absolute;inset:0;z-index:4;background:rgba(0,0,0,.92);padding:64px 16px 18px;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;gap:10px}
 #than h2,#chon h2{font:700 30px/1.1 Mali,"Itim",cursive;margin:0}
 .hang{display:flex;gap:14px;align-items:center;width:min(480px,100%);border:2px solid #fff6;border-radius:4px;padding:8px 12px 8px 8px}.hang.ok{border-color:#fff}.hang canvas{width:64px;height:64px;border-radius:3px;flex:none}.hang div{flex:1}.hang b{font-weight:400;font-size:21px}.hang i{display:block;height:9px;border:1px solid #fff;margin:3px 0 4px}.hang u{display:block;height:100%;background:#ff5c8a}.hang small{font-size:16px;line-height:1.15;display:block;opacity:.85}
-#chon{background:#000;justify-content:center;overflow-y:auto;touch-action:pan-y;gap:16px}#dsch{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;width:min(720px,100%)}#dsch .big{text-align:left}#dsch small{display:block;font-size:16px;opacity:.75;line-height:1.1}
+#chon{background:#000;justify-content:center;overflow-y:auto;touch-action:pan-y;gap:16px}#dsch{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;width:min(720px,100%)}#dsch .big{text-align:left}#dsch small{display:block;font-size:16px;opacity:.75;line-height:1.1}
 /* ---------- trò nhỏ ---------- */
 #item.rong #icv{width:min(94cqw,66cqh,560px)}
 @media (max-width:520px){#hud button{padding:0 9px;font-size:16px}#bossbar{left:auto;right:12px;transform:none;width:44%}#tim i{width:19px;height:17px}}
@@ -153,3 +153,9 @@ kbd{display:inline-block;font:inherit;font-size:.9em;line-height:1.1;min-width:1
 #hud svg{display:none;width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#hud .cam{stroke:#ff5468;stroke-width:3;display:none}#hud .tat .cam{display:block}
 @media (max-width:620px){#hud{gap:6px}#hud button{padding:0;width:44px;display:grid;place-items:center;font-size:21px}#hud svg{display:block}#hud button span{display:none}
 #title .acts{grid-template-columns:1fr 1fr;width:min(330px,100%)}#title #new,#title #cont{grid-column:1/-1}#title #chonch,#title #xemhd{font-size:19px;padding:6px 4px}}
+
+/* bìa chapter */
+#dsch .bia{background:linear-gradient(90deg,#000 12%,rgba(0,0,0,.72) 38%,rgba(0,0,0,0) 62%),var(--bia) right 46%/auto 190% no-repeat #000;min-height:88px;text-shadow:0 1px 4px #000}
+#dsch .bia small{opacity:.92}
+/* màn boss hiện hình: tranh phóng kín khung chơi cho tới khi có lời thoại */
+#item.cut.tran{padding:0;background:#050308;justify-content:center}#item.cut.tran #icv.wide{width:min(100cqw,130.7cqh);border-color:transparent;border-radius:0}

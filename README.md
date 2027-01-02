@@ -25,8 +25,9 @@ Trong mỗi giấc mơ có năm vạch bút, như vạch trên tờ lịch ở n
 
 ## Trong repo
 
-- `index.html`, `css/`, `js/`, `phong/`: bản web đủ 7 chapter, viết bằng HTML và JavaScript thuần, không cần build. Tải repo về rồi mở `index.html` là chạy.
+- `index.html`, `css/`, `js/`, `phong/`, `tranh/`: bản web đủ 7 chapter, viết bằng HTML và JavaScript thuần, không cần build. Tải repo về rồi mở `index.html` là chạy.
 - `js/20` đến `js/26`: mỗi file là một chapter, lời thoại nằm trong đó.
+- `tranh/`: tranh cutscene và màn boss hiện hình. Chân dung, nền, boss và bìa chương nằm trong `js/00-hinh.js`.
 - `tai-ve/`, `rpgmaker/`, `rpgmaker-cong-cu/`: bản đóng gói cũ, mới có 3 chapter đầu.
 
 Phông chữ Itim và Mali dùng theo giấy phép SIL Open Font License (xem trong `phong/`).

@@ -38,7 +38,7 @@ const HT={on:0,
 function hinhVK(g,k,x,y){if(k=='cap'){R(g,INK,x-7,y-7,14,14);R(g,'#4a4355',x-6,y-6,12,12);R(g,'#5f5870',x-6,y-1,12,6);R(g,INK,x-3,y-9,6,2);R(g,PINK,x+2,y+1,2,2)}else if(k=='tay'){R(g,INK,x-5,y-5,10,10);R(g,ASK,x-4,y-4,8,8);for(let i=0;i<3;i++)R(g,INK,x-2+i*2,y-4,.6,4)}else if(k=='guitar'){g.save();g.translate(x,y);g.scale(.72,.72);pic(g,'guitar',-7,0,0);g.restore()}else pic(g,k,x-8,y-8,0)}
 
 /* chữ nổi trong trận */
-function noi(x,y,t,ms=1500,cls=''){const r=$('view').getBoundingClientRect(),b=document.createElement('b');b.className='noi '+cls;b.textContent=t;b.style.left=Math.max(14,Math.min(86,(x-cam.x)*K/cv.width*100))+'%';b.style.top=Math.max(12,Math.min(88,(y-cam.y)*K/cv.height*100))+'%';$('stage').append(b);setTimeout(()=>b.remove(),ms);return b}
+function noi(x,y,t,ms=1500,cls=''){const r=$('view').getBoundingClientRect(),b=document.createElement('b');b.className='noi '+cls;b.textContent=t;b.style.left=Math.max(14,Math.min(86,(x-cam.x)*K/cv.width*100))+'%';b.style.top=Math.max(cls=='boss'?13400/r.height:12,Math.min(88,(y-cam.y)*K/cv.height*100))+'%';$('stage').append(b);setTimeout(()=>b.remove(),ms);return b}
 
 let TR=null;
 const nhanhTay=()=>matchMedia('(pointer:coarse)').matches;
